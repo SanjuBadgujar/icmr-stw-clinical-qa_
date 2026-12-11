@@ -1,5 +1,6 @@
 """FastAPI entry point: uvicorn main:app --workers 1."""
 from collections.abc import Callable
+import logging
 from typing import Any
 
 from fastapi import FastAPI, File, Header, HTTPException, UploadFile
@@ -37,6 +38,7 @@ def create_app(
         except UserFacingError as exc:
             raise HTTPException(status_code=exc.status_code, detail=exc.as_dict()) from exc
         except Exception as exc:
+            logging.exception("API /ask request failed")
             raise HTTPException(status_code=500, detail={
                 "code": "internal_error", "status_code": 500,
                 "message": "The request could not be completed.",
@@ -79,6 +81,7 @@ def create_app(
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         except Exception as exc:
+            logging.exception("API /upload request failed")
             raise HTTPException(status_code=500, detail={
                 "code": "upload_failed", "status_code": 500,
                 "message": "Upload processing could not be completed.",

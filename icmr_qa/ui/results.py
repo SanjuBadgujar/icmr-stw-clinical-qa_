@@ -42,7 +42,9 @@ def render_results(result):
     if result.get("error"):
         error = result["error"]
         if isinstance(error, dict):
-            st.error(f"{error.get('message', 'Could not complete the search')} · {error.get('code', 'error')} · HTTP {error.get('status_code', 'unknown')}")
+            error_type = error.get("error_type")
+            code = error_type or error.get("code", "error")
+            st.error(f"{error.get('message', 'Could not complete the search')} · {code} · HTTP {error.get('status_code', 'unknown')}")
             st.info(error.get("action", "Check the configuration and try again."))
         else:
             st.error(f"Could not complete the search: {error}")

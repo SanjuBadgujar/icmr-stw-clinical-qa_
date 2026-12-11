@@ -1,5 +1,6 @@
 """Streamlit page composition and request lifecycle."""
 import os
+import logging
 import time
 from pathlib import Path
 
@@ -192,13 +193,15 @@ def _submit_question(question, submitted, top_k, use_graph):
         st.session_state.sources_page = 0
         st.session_state.graph_facts_page = 0
     except Exception as exc:
+        logging.exception("Search request failed")
         if isinstance(exc, UserFacingError):
             st.session_state.result = {"error": exc.as_dict()}
         else:
             st.session_state.result = {"error": {
                 "code": "internal_error", "status_code": 500,
-                "message": "The search could not be completed.",
-                "action": "Check the server logs and try again.",
+                "error_type": type(exc).__name__,
+                "message": f"The search failed with {type(exc).__name__}.",
+                "action": "Check the server logs for the traceback and verify the configured vector and graph database connections.",
             }}
 
 
