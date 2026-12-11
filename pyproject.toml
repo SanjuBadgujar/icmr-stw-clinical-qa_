@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "icmr-kg-qa"
+version = "0.2.0"
+description = "ICMR Standard Treatment Workflow retrieval and Q&A demo"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "fastembed",
+    "groq",
+    "neo4j",
+    "numpy",
+    "psycopg[binary]",
+    "pymupdf",
+    "python-multipart",
+    "python-dotenv",
+    "qdrant-client",
+    "rapidfuzz",
+    "redis",
+    "requests",
+    "streamlit",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+ocr = ["pillow", "rapidocr-onnxruntime"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["icmr_qa*"]
+exclude = ["tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

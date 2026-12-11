@@ -1,0 +1,23 @@
+name: keepalive
+on:
+  schedule:
+    - cron: "0 6 */2 * *"      # every 2 days
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "psycopg[binary]" neo4j python-dotenv
+      - run: python manage.py keepalive
+        env:
+          VECTOR_BACKEND: pgvector
+          GRAPH_BACKEND: neo4j
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          NEO4J_URI: ${{ secrets.NEO4J_URI }}
+          NEO4J_USER: ${{ secrets.NEO4J_USER }}
+          NEO4J_PASS: ${{ secrets.NEO4J_PASS }}
+          NEO4J_DATABASE: ${{ secrets.NEO4J_DATABASE }}
